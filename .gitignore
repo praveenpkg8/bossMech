@@ -1,0 +1,18 @@
+# Godot cache/import data
+.godot/
+*.import
+
+# Logs and runtime artifacts
+*.log
+run.log
+godot_editor.log
+godot_import.log
+import_textures.log
+
+# Build outputs
+build/
+export/
+*.pck
+*.zip
+*.exe
+*.x86_64
