@@ -16,3 +16,6 @@ export/
 *.zip
 *.exe
 *.x86_64
+
+# Godot UID caches
+*.uid
