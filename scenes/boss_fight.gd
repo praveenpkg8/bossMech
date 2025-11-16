@@ -7,6 +7,8 @@ extends Node2D
 @onready var _boss_bar: ProgressBar = $UI/MarginContainer/VBoxContainer/HBoxContainer/BossBox/BossHealth
 @onready var _phase_label: Label = $UI/MarginContainer/VBoxContainer/PhaseLabel
 @onready var _status_label: Label = $UI/MarginContainer/VBoxContainer/StatusLabel
+@onready var _telegraph_label: Label = $UI/MarginContainer/VBoxContainer/TelegraphLabel
+@onready var _telegraph_timer: Timer = $UI/TelegraphTimer
 
 func _ready() -> void:
 	_position_characters()
@@ -33,7 +35,11 @@ func _connect_signals() -> void:
 		_boss.health_changed.connect(_on_boss_health_changed)
 		_boss.phase_changed.connect(_on_boss_phase_changed)
 		_boss.died.connect(_on_boss_died)
+		if _boss.has_signal("attack_telegraph_started"):
+			_boss.attack_telegraph_started.connect(_on_boss_telegraph)
 		_on_boss_health_changed(_boss.max_health, _boss.max_health)
+	if _telegraph_timer:
+		_telegraph_timer.timeout.connect(_clear_telegraph)
 
 func _on_hero_health_changed(current: int, max_value: int) -> void:
 	_hero_bar.max_value = max_value
@@ -51,3 +57,15 @@ func _on_hero_died() -> void:
 
 func _on_boss_died() -> void:
 	_status_label.text = "Boss defeated!"
+
+func _on_boss_telegraph(data: Object, phase: int) -> void:
+	if _telegraph_label:
+		_telegraph_label.text = "Boss telegraphing (Phase %d)" % phase
+		_telegraph_label.visible = true
+	if _telegraph_timer:
+		_telegraph_timer.start()
+
+func _clear_telegraph() -> void:
+	if _telegraph_label:
+		_telegraph_label.visible = false
+		_telegraph_label.text = ""

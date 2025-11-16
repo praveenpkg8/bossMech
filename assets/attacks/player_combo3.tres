@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+damage = 18
+knockback = Vector2(170, -110)
+stun_time = 0.16
+parry_window = 0.05
+feedback_id = &"player_combo3"

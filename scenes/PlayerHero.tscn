@@ -340,7 +340,7 @@ wait_time = 0.15
 one_shot = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(0, -32)
+position = Vector2(0, 0)
 limit_left = -100000
 limit_top = -100000
 limit_right = 100000

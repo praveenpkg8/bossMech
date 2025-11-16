@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="AttackData" load_steps=2 format=3 uid="uid://attack_p3_slash"]
+
+[ext_resource type="Script" path="res://scripts/combat/attack_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+damage = 22
+knockback = Vector2(160, -120)
+stun_time = 0.3
+parry_window = 0.05
+feedback_id = &"boss_slash_p3"

@@ -1,10 +1,13 @@
-[gd_scene load_steps=36 format=3 uid="uid://bossknight"]
+[gd_scene load_steps=39 format=3 uid="uid://bossknight"]
 
 [ext_resource type="Script" uid="uid://chrel5jbocko4" path="res://scripts/boss/boss_knight.gd" id="1_script"]
 [ext_resource type="Texture2D" uid="uid://b5c4k8f8b367x" path="res://assets/boss_assets/Colour1/Outline/120x80_PNGSheets/_Idle.png" id="2_idle"]
 [ext_resource type="Texture2D" uid="uid://b1kvtabkbkk0n" path="res://assets/boss_assets/Colour1/Outline/120x80_PNGSheets/_Run.png" id="3_run"]
 [ext_resource type="Texture2D" uid="uid://b2mqmr4fbwsk6" path="res://assets/boss_assets/Colour1/Outline/120x80_PNGSheets/_Attack2.png" id="4_attack"]
 [ext_resource type="Texture2D" uid="uid://fntvefpgn2sb" path="res://assets/boss_assets/Colour1/Outline/120x80_PNGSheets/_Hit.png" id="5_hurt"]
+[ext_resource type="Resource" path="res://assets/attacks/boss_phase1_slash.tres" id="6_phase1"]
+[ext_resource type="Resource" path="res://assets/attacks/boss_phase2_slash.tres" id="7_phase2"]
+[ext_resource type="Resource" path="res://assets/attacks/boss_phase3_slash.tres" id="8_phase3"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_attack_0"]
 atlas = ExtResource("4_attack")
@@ -226,6 +229,9 @@ size = Vector2(39, 33)
 
 [node name="BossKnight" type="CharacterBody2D"]
 script = ExtResource("1_script")
+phase_one_attacks = [ExtResource("6_phase1")]
+phase_two_attacks = [ExtResource("7_phase2")]
+phase_three_attacks = [ExtResource("8_phase3")]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -20)

@@ -15,6 +15,11 @@ run/main_scene="res://scenes/BossFight.tscn"
 config/features=PackedStringArray("4.5", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+CombatManager="*res://scripts/combat/combat_manager.gd"
+CombatFeedback="*res://scripts/combat/combat_feedback.gd"
+
 [debug]
 
 file_logging/enable=false
